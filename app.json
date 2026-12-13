@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "SlotBook Mobile",
+    "slug": "slotbook-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.mnaia59.slotbookmobile"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0B5F55",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.mnaia59.slotbookmobile"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}
