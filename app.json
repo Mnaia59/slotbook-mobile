@@ -22,6 +22,12 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "owner": "mnaia59s-team",
+    "extra": {
+      "eas": {
+        "projectId": "d959522a-0568-4dc5-9b30-fd9754dddf0c"
+      }
     }
   }
 }
