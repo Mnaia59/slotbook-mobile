@@ -4,11 +4,14 @@
 
 It is the mobile version of the public booking page of [SlotBook](https://github.com/Mnaia59/slotbook-service-scheduler) (live web demo: https://slotbook-demo.lovable.app/book/bright-minds).
 
+## Screenshots (real Android phone, 14 Dec 2026)
+<img src="docs/screen_1_start.png" width="260" alt="Start screen: service, dates, deposit"> <img src="docs/screen_2_slots.png" width="260" alt="Free times for Tue 15 Dec, deposit £10">
+
 ## What it does
 - Loads the business, its services and opening hours from Supabase (same database as the web app).
 - Shows only open days for the next 14 days.
 - Calculates free times in the **business time zone**, hiding times that are already booked (busy times come from a database function that never exposes customer details).
-- Shows the deposit, then sends the customer to the web page to pay (Stripe Checkout stays on the server, never in the app).
+- Shows the deposit, then sends the customer to the web page to pay, with the chosen service, date and time already selected there (Stripe Checkout stays on the server, never in the app).
 - Pull to refresh, loading and error states, accessible buttons.
 
 ## Security
@@ -16,6 +19,7 @@ It is the mobile version of the public booking page of [SlotBook](https://github
 - No secret keys in the app (anyone can unpack an APK).
 
 ## Checks
+- Tested on a real Android phone (APK from EAS): data, free times and the web hand-off work
 - TypeScript: 0 errors (`npx tsc --noEmit`)
 - Android bundle builds (`npx expo export --platform android`)
 - Slot logic shared with the web app (`src/lib/slots.ts`, covered by tests in the web repo)
