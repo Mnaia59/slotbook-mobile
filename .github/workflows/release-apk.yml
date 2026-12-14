@@ -1,0 +1,35 @@
+name: Publish APK release
+# Copies a finished EAS build (APK) into a GitHub Release, so the download link never expires.
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: "EAS build artifact URL (.apk)"
+        required: true
+      tag:
+        description: "Release tag, e.g. v1.0.1"
+        required: true
+      notes:
+        description: "Release notes"
+        required: false
+        default: "Android demo APK (EAS preview build)."
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK
+        run: |
+          case "$APK_URL" in https://*.expo.dev/*|https://expo.dev/*) ;; *) echo "Only expo.dev URLs are allowed"; exit 1;; esac
+          curl -fL --retry 3 -o slotbook-mobile.apk "$APK_URL"
+          file slotbook-mobile.apk
+          ls -l slotbook-mobile.apk
+        env:
+          APK_URL: ${{ inputs.apk_url }}
+      - name: Create release
+        run: gh release create "$TAG" slotbook-mobile.apk --repo "$GITHUB_REPOSITORY" --title "SlotBook Mobile $TAG (Android demo)" --notes "$NOTES"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          NOTES: ${{ inputs.notes }}
