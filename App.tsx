@@ -5,7 +5,7 @@ import {
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import { addDays, dateInZone, freeSlots, isOpenOn, type BusyRange } from "./src/lib/slots";
-import { DAYS_AHEAD, loadBusiness, loadBusy, money, WEB_BOOKING_URL, type BusinessData } from "./src/lib/booking";
+import { DAYS_AHEAD, loadBusiness, loadBusy, money, webBookingUrl, type BusinessData } from "./src/lib/booking";
 
 const C = { teal: "#0B5F55", tealSoft: "#E2F1EC", bg: "#F2EFE9", card: "#FFFFFF", ink: "#14201E", muted: "#6B7672", line: "#DDD8CF", orange: "#F08150" };
 
@@ -129,7 +129,7 @@ function Booking() {
           <Text style={s.muted} numberOfLines={1}>{service ? `${service.name}${selected ? ` · ${date.slice(8)}/${date.slice(5, 7)} at ${selected.time}` : ""}` : "No service selected"}</Text>
           <Text style={s.deposit}>Deposit {money(service?.deposit_cents ?? 0, biz.currency)}</Text>
         </View>
-        <Pressable disabled={!selected} onPress={() => Linking.openURL(WEB_BOOKING_URL)} style={[s.pay, !selected && { opacity: 0.45 }]}>
+        <Pressable disabled={!selected} onPress={() => { if (selected) Linking.openURL(webBookingUrl(serviceId, date, selected.time)); }} style={[s.pay, !selected && { opacity: 0.45 }]}>
           <Text style={s.payTxt}>Pay on web</Text>
         </Pressable>
       </View>

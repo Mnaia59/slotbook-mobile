@@ -3,6 +3,12 @@ import type { BusyRange, DayHours } from "./slots";
 
 export const SLUG = "bright-minds";
 export const WEB_BOOKING_URL = `https://slotbook-demo.lovable.app/book/${SLUG}`;
+
+/** Web booking link that carries the choice made in the app (the web page checks it again). */
+export function webBookingUrl(serviceId: string, date: string, time: string) {
+  const q = new URLSearchParams({ service: serviceId, date, time });
+  return `${WEB_BOOKING_URL}?${q.toString()}`;
+}
 export const DAYS_AHEAD = 14;
 
 export type Service = { id: string; name: string; duration_min: number; price_cents: number; deposit_cents: number };
