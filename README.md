@@ -4,6 +4,9 @@
 
 It is the mobile version of the public booking page of [SlotBook](https://github.com/Mnaia59/slotbook-service-scheduler) (live web demo: https://slotbook-demo.lovable.app/book/bright-minds).
 
+## Try it on Android
+Download the APK (demo build, 68 MB): https://github.com/Mnaia59/slotbook-mobile/releases/latest
+
 ## Screenshots (real Android phone, 14 Dec 2026)
 <img src="docs/screen_1_start.png" width="260" alt="Start screen: service, dates, deposit"> <img src="docs/screen_2_slots.png" width="260" alt="Free times for Tue 15 Dec, deposit £10">
 
